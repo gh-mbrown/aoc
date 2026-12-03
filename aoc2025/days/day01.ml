@@ -4,11 +4,6 @@ type direction =
   | Left
   | Right
 
-let string_of_direction = function
-  | Left -> "Left"
-  | Right -> "Right"
-;;
-
 let direction_of_char = function
   | 'L' | 'l' -> Left
   | 'R' | 'r' -> Right
