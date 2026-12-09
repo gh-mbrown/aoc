@@ -1,23 +1,18 @@
 open Days
+module M = Map.Make (Int)
+
+exception NotImplemented of string
 
 let usage = "input day to run"
 let day = ref 1
 let speclist = [ "--day", Arg.Set_int day, "Select day to run" ]
 
-exception NotImplemented of string
-
-let format_path_get_answer func num =
-  func
-    (String.concat "" [ Sys.getcwd (); "/input/day"; Printf.sprintf "%02d" num; ".txt" ])
+let days_funcs =
+  [ 1, Day01.solve; 2, Day02.solve; 3, Day03.solve; 4, Day04.solve; 5, Day05.solve ]
+  |> M.of_list
 ;;
 
 let () =
-  Arg.parse speclist (fun x -> ()) usage;
-  !day
-  |> function
-  | day when day = 1 -> format_path_get_answer Day01.solve day
-  | day when day = 2 -> format_path_get_answer Day02.solve day
-  | day when day = 3 -> format_path_get_answer Day03.solve day
-  | day when day = 4 -> format_path_get_answer Day04.solve day
-  | day -> raise (NotImplemented (Printf.sprintf "The day %d is not implemented yet" day))
+  Arg.parse speclist ignore usage;
+  Printf.sprintf "%s/input/day%02d.txt" (Sys.getcwd ()) !day |> M.find !day days_funcs
 ;;
