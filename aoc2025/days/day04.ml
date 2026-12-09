@@ -41,6 +41,8 @@ let solve path =
   let bails =
     Io.read_file_lines path |> List.mapi parse_bails |> List.flatten |> M.of_list
   in
-  part_one bails |> fst |> M.cardinal |> Printf.printf "Part One: %d\n";
-  part_two bails |> Printf.printf "Part Two: %d\n"
+  let t, f = part_one bails in
+  let len = M.cardinal t in
+  Printf.printf "Part One: %d\n" len;
+  part_two f |> ( + ) len |> Printf.printf "Part Two: %d\n"
 ;;
